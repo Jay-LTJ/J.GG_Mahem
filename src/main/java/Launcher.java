@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.io.IOException;
 
 public class Launcher {
 
@@ -8,6 +9,17 @@ public class Launcher {
             @Override
             public void run() {
                 MainWindow mainWindow = new MainWindow();
+
+                dataDragon dataDragon = new dataDragon();
+
+                try {
+                    dataDragon.getChampionJson();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+
             }
         });
 
