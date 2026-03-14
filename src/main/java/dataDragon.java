@@ -35,7 +35,7 @@ public class dataDragon {
 
     public void getChampionJson() throws IOException, InterruptedException {
 
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions/Aatrox.json")).GET().build();
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json")).GET().build();
         HttpResponse<String> responce = client.send(request, HttpResponse.BodyHandlers.ofString());
         String temp = responce.body();
 
