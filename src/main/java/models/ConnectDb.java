@@ -3,6 +3,7 @@ package models;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class ConnectDb {
 
@@ -10,7 +11,7 @@ public class ConnectDb {
 
     public ConnectDb() {
 
-        String url = "jdbc:mysql:database.db";
+        String url = "jdbc:sqlite:database.db";
 
         try {
 
@@ -42,4 +43,5 @@ public class ConnectDb {
 
         }
     }
+
 }
