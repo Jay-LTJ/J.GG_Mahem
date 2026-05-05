@@ -1,4 +1,3 @@
-
 import com.sun.codemodel.JCodeModel;
 import org.jsonschema2pojo.*;
 import org.jsonschema2pojo.rules.RuleFactory;
@@ -20,7 +19,7 @@ public class dataDragon {
 
     private final String baseUrl;
     private final HttpClient client;
-   private final ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper;
 
     public dataDragon() {
 
@@ -37,6 +36,7 @@ public class dataDragon {
         HttpResponse<String> responce = client.send(request, HttpResponse.BodyHandlers.ofString());
         Map<String,String> map = objectMapper.readValue(responce.body(), new TypeReference<Map<String,String>>(){});
 
+        System.out.println(map.get("version"));
         System.out.println("Lol version gotten");
         return map.get("version");
     }
